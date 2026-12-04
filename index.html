@@ -1,755 +1,1370 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lost Together | Official Game</title>
-
-  <style>
-    :root{
-      --bg:#06110f;
-      --bg-2:#0b1916;
-      --panel:#0f211d;
-      --panel-2:#132a24;
-      --line:rgba(180,255,220,.14);
-      --text:#f4f7f5;
-      --soft:#b8c7bf;
-      --green:#93c7a6;
-      --green-2:#6ba184;
-      --blue:#73c8ff;
-      --blue-2:#2f5f86;
-      --shadow:0 20px 50px rgba(0,0,0,.35);
-    }
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-    }
-
-    body{
-      font-family: Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(42,102,83,.25), transparent 28%),
-        radial-gradient(circle at 80% 30%, rgba(27,65,95,.28), transparent 22%),
-        linear-gradient(180deg, #03100d 0%, #071513 55%, #06110f 100%);
-      color:var(--text);
-      overflow-x:hidden;
-    }
-
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
-
-    .container{
-      width:min(1180px, 92%);
-      margin:auto;
-    }
-
-    nav{
-      position:sticky;
-      top:0;
-      z-index:999;
-      backdrop-filter: blur(14px);
-      background:rgba(4,12,10,.72);
-      border-bottom:1px solid rgba(255,255,255,.04);
-    }
-
-    .nav-wrap{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:18px 0;
-      gap:20px;
-    }
-
-    .brand{
-      font-weight:900;
-      letter-spacing:1px;
-      font-size:1.15rem;
-    }
-
-    .menu{
-      display:flex;
-      gap:26px;
-      flex-wrap:wrap;
-      font-size:.95rem;
-      color:#dce8df;
-    }
-
-    .menu a{
-      opacity:.88;
-      transition:.25s;
-    }
-
-    .menu a:hover{
-      color:var(--green);
-      opacity:1;
-    }
-
-    .hero{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:
-        radial-gradient(circle at center, rgba(116,179,141,.22), transparent 32%),
-        linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.42));
-      pointer-events:none;
-    }
-
-    .hero-grid{
-      position:relative;
-      z-index:2;
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:45px;
-      align-items:center;
-      padding:70px 0 50px;
-    }
-
-    .eyebrow{
-      display:inline-block;
-      color:var(--green);
-      letter-spacing:3px;
-      font-size:.82rem;
-      margin-bottom:20px;
-      text-transform:uppercase;
-    }
-
-    h1{
-      font-size:clamp(3rem, 8vw, 7rem);
-      line-height:.94;
-      letter-spacing:4px;
-      margin-bottom:24px;
-      font-weight:900;
-      text-transform:uppercase;
-    }
-
-    .hero p{
-      color:var(--soft);
-      font-size:1.14rem;
-      line-height:1.7;
-      max-width:650px;
-    }
-
-    .cta-row{
-      margin-top:32px;
-      display:flex;
-      flex-wrap:wrap;
-      gap:16px;
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:15px 26px;
-      border-radius:999px;
-      font-weight:700;
-      letter-spacing:1px;
-      transition:.25s;
-      border:1px solid var(--line);
-    }
-
-    .btn-primary{
-      background:linear-gradient(135deg, var(--green-2), var(--green));
-      color:#07110e;
-      border:none;
-      box-shadow:0 10px 30px rgba(147,199,166,.22);
-    }
-
-    .btn-primary:hover{
-      transform:translateY(-2px);
-      box-shadow:0 14px 35px rgba(147,199,166,.28);
-    }
-
-    .btn-secondary{
-      background:rgba(255,255,255,.03);
-      color:white;
-    }
-
-    .btn-secondary:hover{
-      border-color:rgba(255,255,255,.22);
-      transform:translateY(-2px);
-    }
-
-    .hero-card{
-      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border:1px solid var(--line);
-      border-radius:28px;
-      padding:28px;
-      box-shadow:var(--shadow);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .hero-card::after{
-      content:"";
-      position:absolute;
-      width:260px;
-      height:260px;
-      border-radius:50%;
-      background:radial-gradient(circle, rgba(115,200,255,.18), transparent 70%);
-      top:-70px;
-      right:-60px;
-      pointer-events:none;
-    }
-
-    .mock-screen{
-      min-height:390px;
-      border-radius:22px;
-      background:
-        linear-gradient(180deg, rgba(5,16,14,.2), rgba(5,16,14,.85)),
-        radial-gradient(circle at 30% 20%, rgba(87,193,146,.25), transparent 20%),
-        radial-gradient(circle at 70% 60%, rgba(76,131,191,.25), transparent 25%),
-        linear-gradient(135deg, #0a1815, #132620, #091412);
-      border:1px solid rgba(255,255,255,.06);
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      padding:26px;
-      gap:10px;
-    }
-
-    .mock-screen small{
-      color:var(--green);
-      letter-spacing:2px;
-      text-transform:uppercase;
-    }
-
-    .mock-screen h3{
-      font-size:2rem;
-      line-height:1.05;
-    }
-
-    .section{
-      padding:95px 0;
-    }
-
-    .section-title{
-      font-size:clamp(2rem, 4vw, 3rem);
-      line-height:1.05;
-      margin-bottom:14px;
-      text-transform:uppercase;
-      letter-spacing:2px;
-    }
-
-    .section-subtitle{
-      color:var(--soft);
-      max-width:760px;
-      line-height:1.8;
-      margin-bottom:38px;
-    }
-
-    .story-box{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:28px;
-      align-items:stretch;
-    }
-
-    .panel{
-      background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
-      border:1px solid var(--line);
-      border-radius:28px;
-      padding:30px;
-      box-shadow:var(--shadow);
-    }
-
-    .panel p{
-      color:var(--soft);
-      line-height:1.9;
-      font-size:1.02rem;
-    }
-
-    .visual-box{
-      min-height:320px;
-      border-radius:22px;
-      border:1px solid rgba(255,255,255,.06);
-      background:
-        linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.55)),
-        radial-gradient(circle at 35% 25%, rgba(84,171,138,.24), transparent 20%),
-        radial-gradient(circle at 70% 65%, rgba(40,106,145,.30), transparent 24%),
-        linear-gradient(135deg, #10211d, #081513, #0b1e1a);
-      display:flex;
-      align-items:flex-end;
-      padding:24px;
-      color:white;
-      font-weight:700;
-      letter-spacing:1px;
-    }
-
-    .edith-grid{
-      display:grid;
-      grid-template-columns:.95fr 1.05fr;
-      gap:28px;
-      align-items:stretch;
-    }
-
-    .edith-display{
-      min-height:460px;
-      border-radius:28px;
-      background:
-        linear-gradient(180deg, rgba(1,10,20,.18), rgba(1,10,20,.78)),
-        radial-gradient(circle at 50% 35%, rgba(115,200,255,.22), transparent 18%),
-        radial-gradient(circle at 50% 35%, rgba(115,200,255,.34), transparent 6%),
-        linear-gradient(135deg, #081118, #0b1b23, #102b34);
-      border:1px solid rgba(115,200,255,.18);
-      position:relative;
-      overflow:hidden;
-      display:flex;
-      align-items:flex-end;
-      padding:28px;
-      box-shadow:var(--shadow);
-    }
-
-    .edith-display::before,
-    .edith-display::after{
-      content:"";
-      position:absolute;
-      border:1px solid rgba(115,200,255,.18);
-      border-radius:50%;
-      inset:20% 22%;
-    }
-
-    .edith-display::after{
-      inset:30% 33%;
-    }
-
-    .edith-label{
-      position:relative;
-      z-index:2;
-    }
-
-    .edith-label small{
-      color:#99dcff;
-      letter-spacing:3px;
-      text-transform:uppercase;
-    }
-
-    .edith-label h3{
-      font-size:2.5rem;
-      margin-top:8px;
-      text-transform:uppercase;
-    }
-
-    .edith-info{
-      display:grid;
-      gap:18px;
-    }
-
-    .info-card{
-      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border:1px solid rgba(115,200,255,.12);
-      border-radius:22px;
-      padding:24px;
-    }
-
-    .info-card h4{
-      color:#b9e7ff;
-      margin-bottom:10px;
-      letter-spacing:1px;
-      text-transform:uppercase;
-    }
-
-    .info-card p{
-      color:var(--soft);
-      line-height:1.8;
-    }
-
-    .characters{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:24px;
-    }
-
-    .char-card{
-      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
-      border:1px solid var(--line);
-      border-radius:26px;
-      overflow:hidden;
-      box-shadow:var(--shadow);
-      transition:.25s;
-    }
-
-    .char-card:hover{
-      transform:translateY(-6px);
-      border-color:rgba(147,199,166,.28);
-    }
-
-    .char-image{
-      height:320px;
-      display:flex;
-      align-items:flex-end;
-      justify-content:flex-start;
-      padding:22px;
-      font-size:2rem;
-      font-weight:900;
-      letter-spacing:2px;
-      color:white;
-      position:relative;
-    }
-
-    .tony{
-      background:
-        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.55)),
-        radial-gradient(circle at 50% 15%, rgba(133,182,154,.22), transparent 18%),
-        linear-gradient(135deg, #24352d, #14211d, #0c1613);
-    }
-
-    .ayelen{
-      background:
-        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.55)),
-        radial-gradient(circle at 50% 15%, rgba(149,210,176,.20), transparent 18%),
-        linear-gradient(135deg, #283b34, #172520, #0d1613);
-    }
-
-    .fausti{
-      background:
-        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.55)),
-        radial-gradient(circle at 50% 15%, rgba(104,177,219,.20), transparent 18%),
-        linear-gradient(135deg, #263642, #14212a, #0c141b);
-    }
-
-    .char-body{
-      padding:24px;
-    }
-
-    .char-body h3{
-      font-size:1.4rem;
-      margin-bottom:10px;
-      text-transform:uppercase;
-      letter-spacing:1px;
-    }
-
-    .char-meta{
-      color:var(--green);
-      font-size:.92rem;
-      margin-bottom:14px;
-    }
-
-    .char-body p{
-      color:var(--soft);
-      line-height:1.8;
-    }
-
-    .features{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:24px;
-    }
-
-    .feature{
-      padding:28px;
-      border-radius:24px;
-      border:1px solid var(--line);
-      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      box-shadow:var(--shadow);
-    }
-
-    .feature h4{
-      margin-bottom:12px;
-      color:var(--green);
-      text-transform:uppercase;
-      letter-spacing:1px;
-    }
-
-    .feature p{
-      color:var(--soft);
-      line-height:1.8;
-    }
-
-    .final-cta{
-      text-align:center;
-      padding:100px 0 110px;
-    }
-
-    .final-cta .panel{
-      padding:50px 28px;
-      background:
-        radial-gradient(circle at top, rgba(115,200,255,.12), transparent 30%),
-        linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
-    }
-
-    footer{
-      border-top:1px solid rgba(255,255,255,.05);
-      padding:28px 0 40px;
-      color:#8d9b94;
-      text-align:center;
-      font-size:.92rem;
-    }
-
-    @media (max-width: 980px){
-      .hero-grid,
-      .story-box,
-      .edith-grid{
-        grid-template-columns:1fr;
-      }
-
-      .characters,
-      .features{
-        grid-template-columns:1fr;
-      }
-
-      .hero{
-        min-height:auto;
-      }
-
-      .hero-grid{
-        padding:50px 0 35px;
-      }
-
-      h1{
-        letter-spacing:2px;
-      }
-    }
-
-    @media (max-width: 640px){
-      .nav-wrap{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      .menu{
-        gap:16px;
-      }
-
-      .char-image{
-        height:260px;
-      }
-
-      .mock-screen{
-        min-height:320px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lost Together. Una aventura de supervivencia, exploración y misterio desarrollada por DC Games.">
+<title>Lost Together | DC Games</title>
+
+<script>
+const cleanURL = new URL(window.location.href);
+cleanURL.searchParams.delete('utm_source');
+history.replaceState(null, '', cleanURL);
+</script>
+
+<style>
+
+:root {
+    --bg: #07110f;
+    --panel: #10201b;
+    --green: #b1ce92;
+    --cyan: #00e5ff;
+    --white: #f5f5ed;
+    --muted: #afc0b9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: min(1250px, 90%);
+    margin: auto;
+}
+
+/* MENU PRINCIPAL */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(5, 13, 11, .87);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #ffffff15;
+}
+
+.nav-container {
+    width: 92%;
+    margin: auto;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--green);
+    margin-top: 5px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.menu a:hover {
+    color: var(--green);
+}
+
+.menu-button {
+    display: none;
+    color: white;
+    background: transparent;
+    border: 1px solid #ffffff40;
+    padding: 10px;
+    font-size: 22px;
+}
+
+/* PORTADA CINEMATOGRAFICA */
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+    linear-gradient(90deg,
+    rgba(0,0,0,.75),
+    rgba(0,0,0,.15)),
+    linear-gradient(0deg,
+    #07110f 0%,
+    transparent 40%),
+    url('portada.png') center center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 130px 0 110px;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: entrance 1.4s ease;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Impact, "Arial Black", Arial, sans-serif;
+    font-size: clamp(62px, 10vw, 150px);
+    line-height: .86;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 8px 25px #0008;
+}
+
+.hero h1 span {
+    color: #c1d2ad;
+}
+
+.hero-description {
+    max-width: 570px;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.7;
+    margin-top: 30px;
+    color: #e3e8dd;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 17px 28px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--green);
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #101810;
+}
+
+.btn-secondary {
+    background: #0003;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #b1ce9233;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffffaa;
+    font-size: 10px;
+    letter-spacing: 5px;
+    white-space: nowrap;
+    animation: float 2s infinite;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 100px 0;
+}
+
+.section-label {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: Impact, "Arial Black", Arial, sans-serif;
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.85;
+    max-width: 780px;
+    margin-bottom: 40px;
+}
+
+.center {
+    text-align: center;
+}
+
+.center .section-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* INFORMACION DEL JUEGO */
+
+.game-info {
+    padding: 35px 0;
+    border-top: 1px solid #ffffff12;
+    border-bottom: 1px solid #ffffff12;
+    background: #0b1814;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.info-grid strong {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.info-grid span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* HISTORIA */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.story-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.story-image {
+    position: relative;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px #0006;
+}
+
+.story-image img {
+    width: 100%;
+    transition: .5s;
+}
+
+.story-image:hover img {
+    transform: scale(1.04);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, #000c);
+    padding: 35px 20px 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* PERSONAJES */
+
+.characters-section {
+    background:
+    radial-gradient(ellipse at center,
+    #172b20 0%, #07110f 70%);
+}
+
+.character-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.character-card {
+    position: relative;
+    background: #10201b;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    overflow: hidden;
+    text-align: left;
+    transition: .4s;
+}
+
+.character-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 12px);
+    justify-self: center;
+}
+
+.character-card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    transition: .5s;
+}
+
+.character-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+    box-shadow: 0 15px 45px #0008;
+}
+
+.character-card:hover img {
+    filter: brightness(1.08);
+}
+
+.character-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+}
+
+.character-footer strong {
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.character-footer span {
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+/* EDITH */
+
+.edith-section {
+    background:
+    radial-gradient(ellipse at center,
+    #0b2831 0%, #07110f 75%);
+    border-top: 1px solid #00e5ff15;
+    border-bottom: 1px solid #00e5ff15;
+}
+
+.edith-section .section-label {
+    color: var(--cyan);
+}
+
+.edith-panel {
+    border: 1px solid #00e5ff40;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #041216;
+    box-shadow: 0 0 60px #00e5ff0c;
+}
+
+.edith-panel img {
+    width: 100%;
+}
+
+.edith-status {
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cyan);
+    margin-right: 8px;
+    box-shadow: 0 0 15px var(--cyan);
+    animation: pulse 2s infinite;
+}
+
+.edith-quote {
+    text-align: center;
+    color: #9de8ee;
+    font-size: clamp(18px, 3vw, 28px);
+    line-height: 1.6;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* JUGABILIDAD */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature {
+    padding: 35px 25px;
+    background: linear-gradient(145deg,
+    #172a20, #0a1612);
+    border: 1px solid #ffffff15;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.feature:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.feature-number {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    text-transform: uppercase;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.feature p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* GALERIA */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.gallery-item {
+    display: block;
+    position: relative;
+    width: 100%;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0a1612;
+}
+
+.gallery-item img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+/* CIERRE */
+
+.final-section {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+    linear-gradient(0deg,
+    #07110f,
+    #07110f88,
+    #07110f),
+    url('portada.png') center / cover no-repeat;
+}
+
+.final-section h2 {
+    font-size: clamp(40px, 6vw, 85px);
+    font-family: Impact, "Arial Black", Arial, sans-serif;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.final-section p {
+    color: #c8d3c4;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.release-status {
+    display: inline-block;
+    padding: 16px 28px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    padding: 55px 5%;
+    background: #030906;
+    border-top: 1px solid #ffffff15;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #819089;
+    line-height: 1.9;
+}
+
+/* VISOR DE IMAGENES */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 1px solid #ffffff30;
+    border-radius: 8px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #111;
+    color: white;
+    border: 1px solid #ffffff50;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 26px;
+}
+
+/* ANIMACIONES */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+@keyframes float {
+    50% { bottom: 18px; }
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s, transform .8s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* VERSION PARA CELULARES */
+
+@media(max-width: 850px) {
+
+    .menu-button {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #07110f;
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu.open {
+        display: flex;
+    }
+
+    .story-grid,
+    .character-gallery,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card:last-child {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .features,
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        background-position: 60% center;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 12vw, 90px);
+    }
+}
+
+@media(max-width: 480px) {
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: 0;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .edith-status {
+        font-size: 10px;
+    }
+
+    .character-footer strong {
+        font-size: 18px;
+    }
+
+    .lightbox {
+        padding: 8px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-  <nav>
-    <div class="container nav-wrap">
-      <div class="brand">LOST TOGETHER</div>
-      <div class="menu">
-        <a href="#historia">Historia</a>
-        <a href="#edith">EDITH</a>
-        <a href="#personajes">Personajes</a>
-        <a href="#jugabilidad">Jugabilidad</a>
-      </div>
-    </div>
-  </nav>
+<!-- MENU -->
 
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Un juego indie en desarrollo</span>
-        <h1>LOST<br>TOGETHER</h1>
+<nav>
+    <div class="nav-container">
+
+        <a class="brand" href="#inicio">
+            LOST TOGETHER
+            <small>DC GAMES</small>
+        </a>
+
+        <button class="menu-button"
+        id="menuButton"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu">
+            &#9776;
+        </button>
+
+        <div class="menu" id="menu">
+            <a href="#inicio">INICIO</a>
+            <a href="#historia">HISTORIA</a>
+            <a href="#personajes">PERSONAJES</a>
+            <a href="#edith">EDITH</a>
+            <a href="#jugabilidad">JUGABILIDAD</a>
+            <a href="#galeria">GALERÍA</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- PORTADA -->
+
+<header class="hero" id="inicio">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                DC Games presenta
+            </div>
+
+            <h1>
+                LOST<br>
+                <span>TOGETHER</span>
+            </h1>
+
+            <p class="hero-description">
+                Una familia. Una isla. Una verdad oculta.
+                <br>
+                Sobrevivir no es suficiente.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="btn btn-primary" href="#historia">
+                    Descubrir la isla
+                </a>
+
+                <a class="btn btn-secondary" href="#personajes">
+                    Los protagonistas
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <a class="hero-bottom" href="#historia">
+        EXPLORÁ EL MUNDO &#8595;
+    </a>
+</header>
+
+<!-- INFORMACION -->
+
+<div class="game-info">
+    <div class="container info-grid">
+
+        <div>
+            <strong>SUPERVIVENCIA</strong>
+            <span>Exploración y aventura</span>
+        </div>
+
+        <div>
+            <strong>PC</strong>
+            <span>Plataforma prevista</span>
+        </div>
+
+        <div>
+            <strong>UNREAL ENGINE</strong>
+            <span>Motor gráfico</span>
+        </div>
+
+        <div>
+            <strong>EN DESARROLLO</strong>
+            <span>Videojuego independiente</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- HISTORIA -->
+
+<section id="historia">
+    <div class="container story-grid reveal">
+
+        <div class="story-text">
+
+            <div class="section-label">
+                01 / El comienzo
+            </div>
+
+            <h2 class="section-title">
+                Nada fue<br>casualidad.
+            </h2>
+
+            <p>
+                Lo que debía ser un viaje familiar se transforma
+                en una lucha por la supervivencia cuando Tony,
+                Ayelen y Fausti terminan atrapados en una isla
+                desconocida.
+            </p>
+
+            <p>
+                Rodeados de selvas, montañas y costas misteriosas,
+                deberán recolectar recursos, construir refugios
+                y permanecer unidos.
+            </p>
+
+            <p>
+                Pero las señales de actividad humana y los
+                secretos escondidos en la isla revelan que
+                algo no está bien.
+            </p>
+
+            <a class="btn btn-secondary" href="#personajes">
+                Conocé a la familia
+            </a>
+
+        </div>
+
+        <button class="story-image zoom"
+        data-image="isla.png"
+        aria-label="Ampliar imagen de la isla">
+
+            <img src="isla.png"
+            alt="Vista aérea de la isla tropical de Lost Together"
+            loading="lazy">
+
+            <span class="image-caption">
+                LA ISLA — ARTE CONCEPTUAL
+            </span>
+
+        </button>
+
+    </div>
+</section>
+
+<!-- PERSONAJES -->
+
+<section class="characters-section" id="personajes">
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="section-label">
+                02 / La familia
+            </div>
+
+            <h2 class="section-title">
+                Los protagonistas
+            </h2>
+
+            <p class="section-description">
+                Tres personas. Diferentes habilidades.
+                Un mismo objetivo: sobrevivir juntos.
+                Seleccioná una imagen para conocer a cada personaje.
+            </p>
+
+        </div>
+
+        <div class="character-gallery reveal">
+
+            <button class="character-card zoom"
+            data-image="tony.png"
+            aria-label="Ampliar ficha de Tony">
+
+                <img src="tony.png"
+                alt="Tony, 38 años, protector e ingenioso"
+                loading="lazy">
+
+                <span class="character-footer">
+                    <strong>TONY</strong>
+                    <span>VER FICHA &#8599;</span>
+                </span>
+
+            </button>
+
+            <button class="character-card zoom"
+            data-image="ayelen.png"
+            aria-label="Ampliar ficha de Ayelen">
+
+                <img src="ayelen.png"
+                alt="Ayelen, 35 años, creativa y decidida"
+                loading="lazy">
+
+                <span class="character-footer">
+                    <strong>AYELEN</strong>
+                    <span>VER FICHA &#8599;</span>
+                </span>
+
+            </button>
+
+            <button class="character-card zoom"
+            data-image="fausti.png"
+            aria-label="Ampliar ficha de Fausti">
+
+                <img src="fausti.png"
+                alt="Fausti, 11 años, curioso y aventurero"
+                loading="lazy">
+
+                <span class="character-footer">
+                    <strong>FAUSTI</strong>
+                    <span>VER FICHA &#8599;</span>
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- EDITH -->
+
+<section class="edith-section" id="edith">
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="section-label">
+                03 / Inteligencia artificial
+            </div>
+
+            <h2 class="section-title">
+                EDITH
+            </h2>
+
+            <p class="section-description">
+                Exploration, Data, Intelligence &amp; Tactical Help.
+                Una inteligencia artificial portátil diseñada
+                para asistir a la familia sin conexión a internet.
+            </p>
+
+        </div>
+
+        <div class="edith-panel reveal">
+
+            <button class="gallery-item zoom"
+            data-image="edith.png"
+            aria-label="Ampliar ficha de EDITH"
+            style="border:0">
+
+                <img src="edith.png"
+                alt="EDITH, asistente de exploración e inteligencia"
+                loading="lazy"
+                style="aspect-ratio:3/2;object-fit:contain">
+
+            </button>
+
+            <div class="edith-status">
+                <span>
+                    <i class="status-dot"></i>
+                    SYSTEM ONLINE
+                </span>
+
+                <span>OFFLINE AI / SOLAR POWER</span>
+            </div>
+
+        </div>
+
+        <p class="edith-quote reveal">
+            «No puedo sacarlos de la isla,<br>
+            pero puedo ayudarlos a sobrevivir.»
+        </p>
+
+    </div>
+</section>
+
+<!-- JUGABILIDAD -->
+
+<section id="jugabilidad">
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="section-label">
+                04 / La experiencia
+            </div>
+
+            <h2 class="section-title">
+                Explorá. Construí. Sobreviví.
+            </h2>
+
+            <p class="section-description">
+                Descubrí un mundo donde cada decisión importa.
+                Estas son las mecánicas previstas para el juego.
+            </p>
+
+        </div>
+
+        <div class="features reveal">
+
+            <article class="feature">
+                <div class="feature-number">01 / EXPLORATION</div>
+                <h3>Exploración</h3>
+                <p>
+                    Descubrí playas, selvas, cascadas,
+                    cuevas y estaciones científicas abandonadas.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-number">02 / BUILDING</div>
+                <h3>Construcción</h3>
+                <p>
+                    Construí refugios, mejorá tu campamento
+                    y desarrollá defensas para tu familia.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-number">03 / CRAFTING</div>
+                <h3>Fabricación</h3>
+                <p>
+                    Recolectá materiales y fabricá herramientas,
+                    equipamiento y objetos de supervivencia.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-number">04 / FAMILY</div>
+                <h3>La familia</h3>
+                <p>
+                    Aprovechá las habilidades de cada protagonista
+                    y organizá las tareas del grupo.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-number">05 / SURVIVAL</div>
+                <h3>Supervivencia</h3>
+                <p>
+                    Administrá los recursos, conseguí alimentos,
+                    encontrá agua y protegé tu campamento.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-number">06 / MYSTERY</div>
+                <h3>El misterio</h3>
+                <p>
+                    Investigá los secretos de la isla y descubrí
+                    la verdad detrás de tu llegada.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- GALERIA -->
+
+<section id="galeria">
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="section-label">
+                05 / El mundo
+            </div>
+
+            <h2 class="section-title">
+                Un lugar desconocido
+            </h2>
+
+            <p class="section-description">
+                Galería de arte conceptual de Lost Together.
+                Las imágenes representan la visión artística
+                del videojuego en desarrollo.
+            </p>
+
+        </div>
+
+        <div class="gallery reveal">
+
+            <button class="gallery-item zoom"
+            data-image="isla.png"
+            aria-label="Ampliar vista aérea">
+
+                <img src="isla.png"
+                alt="Vista aérea de la isla"
+                loading="lazy">
+
+                <span class="image-caption">
+                    TERRITORIO DESCONOCIDO
+                </span>
+
+            </button>
+
+            <button class="gallery-item zoom"
+            data-image="portada.png"
+            aria-label="Ampliar imagen del campamento">
+
+                <img src="portada.png"
+                alt="Campamento al atardecer"
+                loading="lazy">
+
+                <span class="image-caption">
+                    SOBREVIVIR JUNTOS
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SECCION FINAL -->
+
+<section class="final-section">
+    <div class="container reveal">
+
+        <div class="section-label">
+            Una aventura de DC Games
+        </div>
+
+        <h2>
+            LA HISTORIA<br>
+            RECIÉN COMIENZA.
+        </h2>
+
         <p>
-          Una familia. Una isla. Un experimento oculto. 
-          Explorá, sobreviví y descubrí la verdad detrás de un lugar 
-          que nunca debió aparecer en su camino.
+            Lost Together<br>
+            Supervivencia, aventura y misterio.
         </p>
 
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#historia">Descubrir</a>
-          <a class="btn btn-secondary" href="#personajes">Ver personajes</a>
+        <div class="release-status">
+            ACTUALMENTE EN DESARROLLO
         </div>
-      </div>
 
-      <div class="hero-card">
-        <div class="mock-screen">
-          <small>Misterio • Supervivencia • Aventura</small>
-          <h3>Sobrevivir no es suficiente.</h3>
-          <p style="color:#c6d4cc; line-height:1.8;">
-            El sitio ya está listo para que después coloquemos imágenes reales del juego,
-            del mapa, de EDITH y de los protagonistas.
-          </p>
-        </div>
-      </div>
     </div>
-  </header>
+</section>
 
-  <section class="section" id="historia">
-    <div class="container">
-      <h2 class="section-title">La historia</h2>
-      <p class="section-subtitle">
-        Lost Together cuenta la historia de una familia seleccionada sin saberlo para una misión
-        encubierta. Tras llegar a una isla misteriosa, deberán sobrevivir, construir refugios,
-        explorar zonas desconocidas y descubrir por qué fueron llevados allí.
-      </p>
+<!-- FOOTER -->
 
-      <div class="story-box">
-        <div class="panel">
-          <p>
-            Lo que parece un accidente se convierte en una lucha por la verdad. 
-            En la isla hay señales de actividad humana, instalaciones abandonadas 
-            y una lógica oculta detrás de cada recurso encontrado.
-          </p>
-          <br>
-          <p>
-            La experiencia mezcla exploración, supervivencia, construcción, narrativa 
-            familiar y tensión constante en una ambientación semirrealista.
-          </p>
-        </div>
+<footer>
 
-        <div class="visual-box">
-          ISLA · SELVA · PLAYA · MISTERIO
-        </div>
-      </div>
+    <div class="footer-logo">
+        DC GAMES
     </div>
-  </section>
 
-  <section class="section" id="edith">
-    <div class="container">
-      <h2 class="section-title">EDITH</h2>
-      <p class="section-subtitle">
-        EDITH es una inteligencia artificial portátil que acompaña a la familia. 
-        Sirve para explorar, analizar, ayudar tácticamente y revelar datos clave sobre la isla.
-      </p>
+    <p>
+        LOST TOGETHER — Official Website
+    </p>
 
-      <div class="edith-grid">
-        <div class="edith-display">
-          <div class="edith-label">
-            <small>Asistente de exploración e inteligencia</small>
-            <h3>EDITH</h3>
-          </div>
-        </div>
+    <p>
+        Desarrollado con Unreal Engine.
+    </p>
 
-        <div class="edith-info">
-          <div class="info-card">
-            <h4>Exploration</h4>
-            <p>
-              Ayuda a identificar zonas del mapa, áreas relevantes, recursos y rutas útiles.
-            </p>
-          </div>
+    <p style="margin-top:15px">
+        © 2026 DC Games. Todos los derechos reservados.
+    </p>
 
-          <div class="info-card">
-            <h4>Data</h4>
-            <p>
-              Reúne información, interpreta señales y organiza hallazgos importantes.
-            </p>
-          </div>
+    <p>
+        dcgames.qd.je
+    </p>
 
-          <div class="info-card">
-            <h4>Intelligence & Tactical Help</h4>
-            <p>
-              Analiza riesgos, sugiere decisiones y acompaña al jugador en momentos críticos.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+</footer>
 
-  <section class="section" id="personajes">
-    <div class="container">
-      <h2 class="section-title">Los protagonistas</h2>
-      <p class="section-subtitle">
-        Cada personaje aporta una mirada distinta a la supervivencia. 
-        La familia es el corazón emocional del juego.
-      </p>
+<!-- VISOR DE IMAGENES -->
 
-      <div class="characters">
-        <article class="char-card">
-          <div class="char-image tony">TONY</div>
-          <div class="char-body">
-            <h3>Tony</h3>
-            <div class="char-meta">38 años · Protector · Ingenioso · Calmo</div>
-            <p>
-              Robusto, práctico y resolutivo. Tony asume el rol de protector de la familia
-              mientras intenta encontrar sentido a todo lo que sucede en la isla.
-            </p>
-          </div>
-        </article>
+<div class="lightbox"
+id="lightbox"
+role="dialog"
+aria-modal="true"
+aria-label="Imagen ampliada"
+aria-hidden="true">
 
-        <article class="char-card">
-          <div class="char-image ayelen">AYELEN</div>
-          <div class="char-body">
-            <h3>Ayelen</h3>
-            <div class="char-meta">35 años · Creativa · Decidida · Cariñosa</div>
-            <p>
-              Atlética y valiente. Ayelen aporta sensibilidad, inteligencia y fortaleza
-              emocional, siendo clave en la adaptación y organización del grupo.
-            </p>
-          </div>
-        </article>
+    <button class="lightbox-close"
+    id="closeLightbox"
+    aria-label="Cerrar imagen">
+        &times;
+    </button>
 
-        <article class="char-card">
-          <div class="char-image fausti">FAUSTI</div>
-          <div class="char-body">
-            <h3>Fausti</h3>
-            <div class="char-meta">11 años · Curioso · Inteligente · Aventurero</div>
-            <p>
-              Su curiosidad muchas veces abre puertas inesperadas. Fausti representa la
-              mirada más humana, vulnerable y sorprendente dentro de la aventura.
-            </p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+    <img id="lightboxImage" alt="Imagen ampliada">
 
-  <section class="section" id="jugabilidad">
-    <div class="container">
-      <h2 class="section-title">Jugabilidad</h2>
-      <p class="section-subtitle">
-        Lost Together combina historia, exploración y progresión de supervivencia
-        en una isla llena de zonas únicas.
-      </p>
+</div>
 
-      <div class="features">
-        <div class="feature">
-          <h4>Exploración</h4>
-          <p>
-            Recorré playas, selvas, cuevas, manglares, cascadas y estructuras ocultas.
-          </p>
-        </div>
+<script>
 
-        <div class="feature">
-          <h4>Construcción</h4>
-          <p>
-            Recolectá materiales, levantá refugios, mejorá el campamento y protegé a tu familia.
-          </p>
-        </div>
+/* MENU PARA CELULARES */
 
-        <div class="feature">
-          <h4>Misterio</h4>
-          <p>
-            Descubrí evidencias, secretos científicos y la verdadera razón por la que llegaron allí.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+const menuButton = document.getElementById('menuButton');
+const menu = document.getElementById('menu');
 
-  <section class="final-cta">
-    <div class="container">
-      <div class="panel">
-        <h2 class="section-title">Próximamente</h2>
-        <p class="section-subtitle" style="margin:12px auto 28px;">
-          Desarrollado en Unreal Engine. 
-          Una experiencia indie de supervivencia, aventura y misterio.
-        </p>
-        <div class="cta-row" style="justify-content:center;">
-          <a class="btn btn-primary" href="#edith">Conocer EDITH</a>
-          <a class="btn btn-secondary" href="#personajes">Ver familia</a>
-        </div>
-      </div>
-    </div>
-  </section>
+menuButton.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', open);
+});
 
-  <footer>
-    © 2026 LOST TOGETHER — Official Website
-  </footer>
+document.querySelectorAll('.menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+    });
+});
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+if ('IntersectionObserver' in window) {
+
+    document.documentElement.classList.add('js');
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+        observer.observe(element);
+    });
+
+}
+
+/* AMPLIAR IMAGENES */
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const closeButton = document.getElementById('closeLightbox');
+
+let lastFocused;
+
+document.querySelectorAll('.zoom').forEach(item => {
+
+    item.addEventListener('click', () => {
+
+        lastFocused = item;
+        lightboxImage.src = item.dataset.image;
+        lightboxImage.alt = item.querySelector('img').alt;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+
+    });
+
+});
+
+function closeImage() {
+
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lightboxImage.removeAttribute('src');
+
+    if (lastFocused) {
+        lastFocused.focus();
+    }
+
+}
+
+closeButton.addEventListener('click', closeImage);
+
+lightbox.addEventListener('click', event => {
+
+    if (event.target === lightbox) {
+        closeImage();
+    }
+
+});
+
+document.addEventListener('keydown', event => {
+
+    if (!lightbox.classList.contains('active')) return;
+
+    if (event.key === 'Escape') {
+        closeImage();
+    }
+
+    if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButton.focus();
+    }
+
+});
+
+</script>
 
 </body>
 </html>
