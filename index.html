@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -756,6 +755,41 @@ footer p {
     }
 }
 
+
+/* EDITH INTERACTIVA V4 */
+.edith-console{margin-top:32px;padding:clamp(16px,3vw,32px);border:1px solid #00e5ff55;border-radius:14px;background:#041216;box-shadow:0 0 45px #00e5ff12;color:#c9f7fc}
+.edith-console header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:12px monospace;letter-spacing:2px;color:#83dce8;margin-bottom:22px}
+.edith-console-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:stretch}
+.edith-core{position:relative;isolation:isolate;min-height:310px;display:grid;place-items:center;overflow:hidden;border:1px solid #00e5ff25;border-radius:10px;background:radial-gradient(circle,#12323b,#030b10 70%)}
+.edith-core:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#00e5ff08 6px);pointer-events:none}
+.edith-orbit{position:absolute;width:72%;max-width:250px;aspect-ratio:1;border:2px dashed #00e5ff55;border-radius:50%;box-shadow:0 0 18px #00e5ff20}
+.edith-orbit.inner{width:56%;max-width:190px;border:5px solid #00e5ff22;border-top-color:#00e5ff99;border-bottom-color:#00e5ff99}
+.edith-orbit.small{width:40%;max-width:135px;border:1px dotted #00e5ff88}
+.edith-core b{font-size:clamp(32px,5vw,52px);letter-spacing:5px;z-index:1;color:#86aeb4}
+.edith-console.online .edith-core b{color:#d5fdff;text-shadow:0 0 22px #00e5ff}
+.edith-console.online .edith-orbit{animation:edith-spin 9s linear infinite;border-color:#00e5ff88}
+.edith-console.online .edith-orbit.inner{animation-direction:reverse;animation-duration:5s;border-color:#00e5ff22;border-top-color:#00e5ff;border-bottom-color:#00e5ff}
+.edith-console.online .edith-orbit.small{animation:edith-pulse 2s ease-in-out infinite}
+@keyframes edith-spin{to{transform:rotate(360deg)}}
+@keyframes edith-pulse{50%{transform:scale(1.1);opacity:.45}}
+.edith-terminal-v4{background:#02090c;border:1px solid #00e5ff25;border-radius:10px;padding:22px;min-height:310px;display:flex;flex-direction:column;gap:18px;overflow-wrap:anywhere}
+.edith-terminal-v4 h3{color:#79e5f2;font: bold 14px monospace;letter-spacing:2px}
+#edithLog{font:15px/1.7 monospace;color:#b4f5ff;min-height:84px;white-space:pre-wrap}
+#edithReply{line-height:1.7;color:#e0f7f7;border-top:1px solid #00e5ff25;padding-top:16px}
+.edith-controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.edith-console button{color:#b7f7ff;background:#0b222a;border:1px solid #00e5ff55;border-radius:7px;padding:13px 16px;font-weight:bold;letter-spacing:1px;font-size:12px;transition:.2s}
+.edith-console button:hover:not(:disabled),.edith-console button[aria-pressed=true]{background:#12404b;border-color:#00e5ff;box-shadow:0 0 18px #00e5ff25}
+.edith-console button:focus-visible{outline:2px solid white;outline-offset:3px}
+.edith-console button:disabled{opacity:.38;cursor:not-allowed}
+.edith-console #edithActivate{background:#00dfff;color:#041014}
+.edith-module-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.edith-module-grid button{padding:15px 5px;overflow-wrap:anywhere;min-height:90px}
+.edith-module-grid strong{display:block;color:#00e5ff;font-size:30px;margin-bottom:8px}
+.edith-note{font-size:12px;color:#91b3b9;line-height:1.5;margin-top:18px}
+@media(max-width:850px){.edith-console-grid{grid-template-columns:1fr}.edith-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.edith-core{min-height:240px}.edith-controls button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.edith-console *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 
@@ -1030,12 +1064,42 @@ footer p {
             <div class="edith-status">
                 <span>
                     <i class="status-dot"></i>
-                    SYSTEM ONLINE
+                    FICHA CONCEPTUAL
                 </span>
 
                 <span>OFFLINE AI / SOLAR POWER</span>
             </div>
 
+        </div>
+
+        
+        <!-- DEMOSTRACION INTERACTIVA EDITH -->
+        <div class="edith-console reveal" id="edithConsole">
+            <header><span id="edithState">● SYSTEM OFFLINE</span><span>EDITH / PROTOTYPE V4</span></header>
+            <div class="edith-console-grid">
+                <div class="edith-core" aria-hidden="true">
+                    <div class="edith-orbit"></div><div class="edith-orbit inner"></div><div class="edith-orbit small"></div><b>EDITH</b>
+                </div>
+                <div class="edith-terminal-v4">
+                    <h3 id="edithMode">MODO ESPERA</h3>
+                    <div id="edithLog">&gt; Esperando activación manual...</div>
+                    <p id="edithReply" role="status">Presioná ACTIVAR EDITH para iniciar el sistema.</p>
+                </div>
+            </div>
+            <div class="edith-controls">
+                <button type="button" id="edithActivate">ACTIVAR EDITH</button>
+                <button type="button" id="edithScan" disabled>ESCANEAR ENTORNO</button>
+                <button type="button" id="edithReset" disabled>REINICIAR</button>
+                <button type="button" id="edithMute" aria-pressed="false">SILENCIAR</button>
+            </div>
+            <div class="edith-module-grid">
+                <button type="button" data-module="0" aria-pressed="false" disabled><strong>E</strong>EXPLORATION</button>
+                <button type="button" data-module="1" aria-pressed="false" disabled><strong>D</strong>DATA</button>
+                <button type="button" data-module="2" aria-pressed="false" disabled><strong>I</strong>INTELLIGENCE</button>
+                <button type="button" data-module="3" aria-pressed="false" disabled><strong>T</strong>TACTICAL</button>
+                <button type="button" data-module="4" aria-pressed="false" disabled><strong>H</strong>HELP</button>
+            </div>
+            <p class="edith-note">Demo interactiva de Lost Together. Los mensajes y escaneos son simulados; no utiliza sensores, ubicación ni una IA conectada.</p>
         </div>
 
         <p class="edith-quote reveal">
@@ -1363,6 +1427,31 @@ document.addEventListener('keydown', event => {
     }
 
 });
+
+
+/* EDITH INTERACTIVA V4 */
+(() => {
+ const $ = id => document.getElementById(id);
+ const panel=$('edithConsole'), activate=$('edithActivate'), scan=$('edithScan'), reset=$('edithReset'), mute=$('edithMute'), log=$('edithLog'), reply=$('edithReply'), mode=$('edithMode'), state=$('edithState');
+ const modules=[...panel.querySelectorAll('[data-module]')];
+ let timer=null, muted=false, audio=null, scanIndex=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const data=[
+ ['EXPLORATION','Exploración habilitada. La isla contiene playas, selvas, cuevas y rutas aún desconocidas.'],
+ ['DATA','Archivo local disponible. Registrá recursos, hallazgos y señales de actividad humana.'],
+ ['INTELLIGENCE','Análisis iniciado. Hay indicios de instalaciones científicas. Su origen sigue sin confirmar.'],
+ ['TACTICAL','Prioridad: proteger a la familia, establecer un refugio y organizar las tareas del grupo.'],
+ ['HELP','Estoy aquí para ayudarte. No puedo sacarlos de la isla, pero puedo ayudarlos a sobrevivir.']];
+ const scans=['Vegetación densa detectada. Posible fuente de agua y rutas de exploración.','Señal irregular registrada. Origen desconocido. Se recomienda investigar con precaución.','Recursos naturales identificados. Posible zona para establecer un campamento.'];
+ function sound(){if(muted)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();if(audio.state==='suspended')audio.resume().catch(()=>{});const t=audio.currentTime;const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(760,t+.28);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.46);o.onended=()=>{o.disconnect();g.disconnect();};}catch(e){/* Audio opcional */}}
+ function write(text){clearInterval(timer);log.textContent='';if(reduced.matches){log.textContent=text;return;}let i=0;timer=setInterval(()=>{log.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(timer);timer=null;}},20);}
+ function select(index){modules.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));}
+ activate.addEventListener('click',()=>{sound();panel.classList.add('online');state.textContent='● SYSTEM ONLINE';mode.textContent='MODO ASISTENCIA';activate.disabled=true;activate.textContent='EDITH ACTIVADA';scan.disabled=reset.disabled=false;modules.forEach(b=>b.disabled=false);write('> Sistema iniciado. Soy EDITH, tu asistente de supervivencia. Bienvenido a Lost Together.');reply.textContent='Interfaz lista. Elegí un módulo o iniciá un escaneo simulado.';});
+ scan.addEventListener('click',()=>{sound();select(-1);mode.textContent='ESCANEO SIMULADO';write('> Analizando entorno virtual... Resultado disponible.');reply.textContent=scans[scanIndex++%scans.length];});
+ modules.forEach((b,i)=>b.addEventListener('click',()=>{sound();select(i);mode.textContent=data[i][0];write('> '+data[i][0]+' / Módulo cargado.');reply.textContent=data[i][1];}));
+ reset.addEventListener('click',()=>{clearInterval(timer);panel.classList.remove('online');state.textContent='● SYSTEM OFFLINE';mode.textContent='MODO ESPERA';log.textContent='> Esperando activación manual...';reply.textContent='Presioná ACTIVAR EDITH para iniciar el sistema.';activate.disabled=false;activate.textContent='ACTIVAR EDITH';scan.disabled=reset.disabled=true;modules.forEach(b=>b.disabled=true);select(-1);scanIndex=0;activate.focus();});
+ mute.addEventListener('click',()=>{muted=!muted;mute.setAttribute('aria-pressed',String(muted));mute.textContent=muted?'ACTIVAR SONIDO':'SILENCIAR';if(muted&&audio)audio.suspend().catch(()=>{});});
+})();
 
 </script>
 
