@@ -1075,7 +1075,7 @@ footer p {
         
         <!-- DEMOSTRACION INTERACTIVA EDITH -->
         <div class="edith-console reveal" id="edithConsole">
-            <header><span id="edithState">● SYSTEM OFFLINE</span><span>EDITH / PROTOTYPE V4</span></header>
+            <header><span id="edithState">● SYSTEM OFFLINE</span><span>EDITH / PROTOTYPE V4.1</span></header>
             <div class="edith-console-grid">
                 <div class="edith-core" aria-hidden="true">
                     <div class="edith-orbit"></div><div class="edith-orbit inner"></div><div class="edith-orbit small"></div><b>EDITH</b>
@@ -1099,7 +1099,7 @@ footer p {
                 <button type="button" data-module="3" aria-pressed="false" disabled><strong>T</strong>TACTICAL</button>
                 <button type="button" data-module="4" aria-pressed="false" disabled><strong>H</strong>HELP</button>
             </div>
-            <p class="edith-note">Demo interactiva de Lost Together. Los mensajes y escaneos son simulados; no utiliza sensores, ubicación ni una IA conectada.</p>
+            <p class="edith-note">Demo interactiva de Lost Together. Los mensajes y escaneos son simulados; no utiliza sensores, ubicación ni una IA conectada. La voz depende de las voces disponibles en tu navegador. SILENCIAR desactiva tanto la voz como los efectos de sonido.</p>
         </div>
 
         <p class="edith-quote reveal">
@@ -1444,13 +1444,32 @@ document.addEventListener('keydown', event => {
  ['HELP','Estoy aquí para ayudarte. No puedo sacarlos de la isla, pero puedo ayudarlos a sobrevivir.']];
  const scans=['Vegetación densa detectada. Posible fuente de agua y rutas de exploración.','Señal irregular registrada. Origen desconocido. Se recomienda investigar con precaución.','Recursos naturales identificados. Posible zona para establecer un campamento.'];
  function sound(){if(muted)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();if(audio.state==='suspended')audio.resume().catch(()=>{});const t=audio.currentTime;const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(760,t+.28);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.46);o.onended=()=>{o.disconnect();g.disconnect();};}catch(e){/* Audio opcional */}}
+ const speech = window.speechSynthesis;
+ let currentVoice = null;
+ function speak(text){
+   if(muted || !speech || !window.SpeechSynthesisUtterance) return;
+   try {
+     speech.cancel();
+     const voices=speech.getVoices().filter(v=>/^es(?:-|_)/i.test(v.lang)||v.lang==='es');
+     const preferred=voices.find(v=>/sabina|helena|paulina|monica|mónica|marisol|paloma|elvira|dalia|laura|lucia|lucía|female|mujer/i.test(v.name));
+     const u=new SpeechSynthesisUtterance(text);
+     u.lang=preferred?.lang||'es-ES';
+     if(preferred) u.voice=preferred;
+     u.rate=.86; u.pitch=1.15; u.volume=.85;
+     currentVoice=u;
+     u.onend=()=>{if(currentVoice===u)currentVoice=null;};
+     u.onerror=u.onend;
+     speech.speak(u);
+   } catch(e){ /* La consola sigue funcionando sin voz. */ }
+ }
+ if(speech) speech.getVoices();
  function write(text){clearInterval(timer);log.textContent='';if(reduced.matches){log.textContent=text;return;}let i=0;timer=setInterval(()=>{log.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(timer);timer=null;}},20);}
  function select(index){modules.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));}
- activate.addEventListener('click',()=>{sound();panel.classList.add('online');state.textContent='● SYSTEM ONLINE';mode.textContent='MODO ASISTENCIA';activate.disabled=true;activate.textContent='EDITH ACTIVADA';scan.disabled=reset.disabled=false;modules.forEach(b=>b.disabled=false);write('> Sistema iniciado. Soy EDITH, tu asistente de supervivencia. Bienvenido a Lost Together.');reply.textContent='Interfaz lista. Elegí un módulo o iniciá un escaneo simulado.';});
- scan.addEventListener('click',()=>{sound();select(-1);mode.textContent='ESCANEO SIMULADO';write('> Analizando entorno virtual... Resultado disponible.');reply.textContent=scans[scanIndex++%scans.length];});
- modules.forEach((b,i)=>b.addEventListener('click',()=>{sound();select(i);mode.textContent=data[i][0];write('> '+data[i][0]+' / Módulo cargado.');reply.textContent=data[i][1];}));
- reset.addEventListener('click',()=>{clearInterval(timer);panel.classList.remove('online');state.textContent='● SYSTEM OFFLINE';mode.textContent='MODO ESPERA';log.textContent='> Esperando activación manual...';reply.textContent='Presioná ACTIVAR EDITH para iniciar el sistema.';activate.disabled=false;activate.textContent='ACTIVAR EDITH';scan.disabled=reset.disabled=true;modules.forEach(b=>b.disabled=true);select(-1);scanIndex=0;activate.focus();});
- mute.addEventListener('click',()=>{muted=!muted;mute.setAttribute('aria-pressed',String(muted));mute.textContent=muted?'ACTIVAR SONIDO':'SILENCIAR';if(muted&&audio)audio.suspend().catch(()=>{});});
+ activate.addEventListener('click',()=>{sound();panel.classList.add('online');state.textContent='● SYSTEM ONLINE';mode.textContent='MODO ASISTENCIA';activate.disabled=true;activate.textContent='EDITH ACTIVADA';scan.disabled=reset.disabled=false;modules.forEach(b=>b.disabled=false);write('> Sistema iniciado. Soy EDITH, tu asistente de supervivencia. Bienvenido a Lost Together.');speak('Sistema iniciado. Soy Edith, tu asistente de supervivencia. Bienvenido a Lost Together.');reply.textContent='Interfaz lista. Elegí un módulo o iniciá un escaneo simulado.';});
+ scan.addEventListener('click',()=>{sound();select(-1);mode.textContent='ESCANEO SIMULADO';write('> Analizando entorno virtual... Resultado disponible.');reply.textContent=scans[scanIndex++%scans.length];speak("Escaneo simulado. "+reply.textContent);});
+ modules.forEach((b,i)=>b.addEventListener('click',()=>{sound();select(i);mode.textContent=data[i][0];write('> '+data[i][0]+' / Módulo cargado.');reply.textContent=data[i][1];speak(data[i][1]);}));
+ reset.addEventListener('click',()=>{clearInterval(timer);panel.classList.remove('online');state.textContent='● SYSTEM OFFLINE';mode.textContent='MODO ESPERA';log.textContent='> Esperando activación manual...';reply.textContent='Presioná ACTIVAR EDITH para iniciar el sistema.';activate.disabled=false;activate.textContent='ACTIVAR EDITH';scan.disabled=reset.disabled=true;modules.forEach(b=>b.disabled=true);select(-1);scanIndex=0;speak('Sistema desactivado. Hasta pronto.');activate.focus();});
+ mute.addEventListener('click',()=>{muted=!muted;mute.setAttribute('aria-pressed',String(muted));mute.textContent=muted?'ACTIVAR SONIDO':'SILENCIAR';if(muted){if(speech)speech.cancel();if(audio)audio.suspend().catch(()=>{});}});
 })();
 
 </script>
